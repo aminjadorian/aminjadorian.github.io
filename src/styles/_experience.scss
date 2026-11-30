@@ -1,0 +1,321 @@
+@use "variables" as *;
+
+.experience-section {
+    padding: 120px 32px;
+    background-color: $color-main-background;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+    .experience-layout {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 64px;
+        max-width: 1152px;
+        margin: 0 auto;
+        align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+        .experience-layout {
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+    }
+
+    .experience-heading {
+        font-size: 3rem;
+        font-weight: 800;
+        color: $color-primary-text;
+        margin-bottom: 8px;
+    }
+
+    .highlight {
+        color: $color-primary-teal;
+    }
+
+    .experience-subtitle {
+        font-size: 1.125rem;
+        color: $color-secondary-text;
+        margin-bottom: 64px;
+    }
+
+    .timeline-container {
+        position: relative;
+        padding-left: 32px;
+        border-left: 2px solid rgba($color-primary-teal, 0.3);
+    }
+
+    .experience-item {
+        position: relative;
+        padding: 24px 0;
+    }
+
+    .experience-trigger {
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid $color-light-teal;
+            outline-offset: 6px;
+            border-radius: 4px;
+        }
+
+        &:hover .experience-more {
+            color: $color-light-teal;
+        }
+    }
+
+    .experience-details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: -38px;
+        top: 24px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: $color-primary-teal;
+        border: 2px solid $color-main-background;
+        box-shadow: 0 0 10px rgba($color-primary-teal, 0.5);
+    }
+
+    .organization {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: $color-primary-text;
+        margin-bottom: 4px;
+    }
+
+    .role {
+        font-size: 1rem;
+        color: $color-secondary-text;
+        margin-bottom: 4px;
+    }
+
+    .meta {
+        font-size: 0.875rem;
+        color: $color-muted-text;
+    }
+
+    .meta .separator {
+        margin: 0 8px;
+    }
+
+    .experience-more {
+        margin-top: 10px;
+        color: $color-primary-teal;
+        font-size: 0.8rem;
+        transition: color 180ms ease;
+    }
+
+    .impact-card {
+        background-color: $color-card-background;
+        padding: 40px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba($color-primary-teal, 0.2);
+            border-radius: 24px;
+        }
+
+        .impact-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            height: 80px;
+            margin-bottom: 24px;
+        }
+
+        .bar {
+            width: 16px;
+            border-radius: 4px 4px 0 0;
+            background: linear-gradient(to top, $color-primary-teal, $color-light-teal);
+        }
+
+        .bar-1 { height: 30%; }
+        .bar-2 { height: 60%; }
+        .bar-3 { height: 80%; }
+        .bar-4 { height: 100%; }
+
+        .impact-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .impact-value {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: $color-primary-text;
+            line-height: 1;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            color: $color-secondary-text;
+            margin-top: 8px;
+        }
+    }
+
+    .experience-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(680px, calc(100% - 32px));
+        max-width: none;
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0;
+        border: 1px solid rgba($color-primary-teal, 0.35);
+        border-radius: 20px;
+        background: $color-card-background;
+        background: rgba(18, 55, 55, 0.76);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+        color: $color-primary-text;
+        box-shadow:
+            0 24px 80px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+        &::backdrop {
+            background: rgba(3, 8, 15, 0.78);
+            backdrop-filter: blur(5px);
+        }
+    }
+
+    .experience-dialog-content {
+        position: relative;
+        padding: 40px 42px;
+    }
+
+    .experience-dialog-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        background: transparent;
+        color: $color-primary-text;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            border-color: $color-primary-teal;
+            color: $color-light-teal;
+        }
+    }
+
+    .experience-dialog-eyebrow {
+        margin: 0 0 10px;
+        color: $color-primary-teal;
+        font-size: 0.875rem;
+    }
+
+    .experience-dialog h3 {
+        margin: 0;
+        font-size: 1.75rem;
+    }
+
+    .experience-dialog-role {
+        margin: 8px 0 4px;
+        color: $color-secondary-text;
+    }
+
+    .experience-dialog-location {
+        margin: 0;
+        color: $color-muted-text;
+        font-size: 0.85rem;
+    }
+
+    .experience-dialog-description {
+        margin: 24px 0 14px;
+        color: $color-light-teal;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+    }
+
+    .experience-dialog-responsibilities {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            position: relative;
+            padding-left: 18px;
+            color: $color-secondary-text;
+            font-size: 0.9rem;
+            line-height: 1.6;
+
+            &::before {
+                position: absolute;
+                top: 0.65em;
+                left: 2px;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: $color-accent-teal;
+                content: "";
+            }
+        }
+    }
+
+    @media (max-width: 640px) {
+        .experience-heading {
+            font-size: 2.25rem;
+        }
+
+        .impact-card {
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .experience-dialog-content {
+            padding: 32px 24px;
+        }
+
+        .experience-dialog h3 {
+            padding-right: 28px;
+            font-size: 1.5rem;
+        }
+
+        .experience-dialog-responsibilities li {
+            font-size: 0.85rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-section .experience-more {
+        transition: none;
+    }
+}

@@ -1,0 +1,188 @@
+@use "sass:color";
+@use "variables" as *;
+
+.hero-container {
+    position: relative;
+    min-height: calc(100vh - 74px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px 80px;
+    background-color: $color-main-background;
+    overflow: hidden;
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        max-width: 1152px;
+        width: 100%;
+        align-items: center;
+        z-index: 10;
+    }
+
+    @media (max-width: 1024px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .description,
+        .button-group,
+        .skills-list {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .button-group,
+        .skills-list {
+            justify-content: center;
+        }
+
+        .image-wrapper {
+            grid-row: 1;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+    }
+
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        border: 1px solid rgba($color-primary-teal, 0.3);
+        background-color: rgba($color-primary-teal, 0.1);
+        color: $color-light-teal;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        color: $color-primary-text;
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .highlight {
+        color: $color-primary-teal;
+    }
+
+    h2 {
+        font-size: 2rem;
+        font-weight: 600;
+        color: $color-secondary-text;
+        margin: 16px 0;
+    }
+
+    .description {
+        font-size: 1.125rem;
+        color: $color-secondary-text;
+        max-width: 448px;
+        line-height: 1.6;
+    }
+
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .btn-primary {
+        padding: 12px 32px;
+        border-radius: 8px;
+        background-color: $color-primary-teal;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.2s, background-color 0.2s;
+        border: none;
+        cursor: pointer;
+
+        &:hover {
+            background-color: color.adjust($color-primary-teal, $lightness: -10%);
+            transform: scale(1.05);
+        }
+    }
+
+    .btn-secondary {
+        padding: 12px 32px;
+        border-radius: 8px;
+        border: 1px solid $color-secondary-text;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s;
+        cursor: pointer;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    }
+
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    .skill-badge {
+        padding: 8px 16px;
+        border-radius: 6px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: $color-secondary-text;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .skill-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: $color-primary-teal;
+        box-shadow: 0 0 10px rgba(124, 58, 237, 0.8);
+    }
+
+    .image-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 430px;
+    }
+
+    .image-glow {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, $color-primary-teal, #1e40af);
+        border-radius: 50%;
+        filter: blur(64px);
+        opacity: 0.4;
+        animation: pulse 4s infinite alternate;
+    }
+
+    .profile-image {
+        width: 390px;
+        height: 430px;
+        object-fit: cover;
+        object-position: 50% 16%;
+        border-radius: 38% 38% 18px 18px;
+        z-index: 2;
+        filter: saturate(0.92) contrast(1.04);
+        mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+    }
+
+    @keyframes pulse {
+        from { transform: scale(1); opacity: 0.3; }
+        to { transform: scale(1.1); opacity: 0.6; }
+    }
+}

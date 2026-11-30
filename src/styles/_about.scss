@@ -1,0 +1,101 @@
+@use "sass:color";
+@use "variables" as *;
+
+.about-section {
+    padding: 120px 32px;
+    background-color: $color-main-background;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        max-width: 1152px;
+        margin: 0 auto;
+        align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+    }
+
+    .about-heading {
+        font-size: 3rem;
+        font-weight: 800;
+        color: $color-primary-text;
+        margin-bottom: 24px;
+    }
+
+    .highlight {
+        color: $color-primary-teal;
+    }
+
+    .about-description {
+        font-size: 1.125rem;
+        line-height: 1.8;
+        color: $color-secondary-text;
+        margin-bottom: 32px;
+        max-width: 560px;
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        text-decoration: none;
+        padding: 12px 32px;
+        border-radius: 8px;
+        background-color: $color-primary-teal;
+        color: white;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.2s;
+
+        &:hover {
+            background-color: color.adjust($color-primary-teal, $lightness: -10%);
+            transform: scale(1.05);
+        }
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    @media (max-width: 640px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .stat-card {
+        background-color: $color-card-background;
+        padding: 32px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: center;
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+            border-color: rgba($color-primary-teal, 0.3);
+        }
+    }
+
+    .stat-value {
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        font-weight: 800;
+        color: $color-primary-text;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: $color-secondary-text;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+}

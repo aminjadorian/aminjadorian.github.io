@@ -1,0 +1,234 @@
+@use "variables" as *;
+
+.navbar-brand-accent {
+    color: $color-accent-teal;
+}
+
+.contact-section {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 32px;
+    background:
+        radial-gradient(circle at 92% 85%, rgba(20, 184, 166, 0.10), transparent 240px),
+        $color-main-background;
+    border-bottom: 1px solid $color-border;
+
+    &::after {
+        content: "";
+        position: absolute;
+        right: -170px;
+        bottom: -230px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        border: 2px solid rgba(20, 184, 166, 0.10);
+        box-shadow:
+            0 0 0 42px rgba(20, 184, 166, 0.025),
+            0 0 0 84px rgba(20, 184, 166, 0.018);
+        pointer-events: none;
+    }
+}
+
+.contact-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1152px;
+    min-height: 180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 48px;
+}
+
+.contact-heading {
+    margin: 0 0 8px;
+    color: $color-primary-text;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 800;
+
+    span {
+        color: $color-accent-teal;
+    }
+}
+
+.contact-description {
+    max-width: 480px;
+    margin: 0 0 20px;
+    color: $color-secondary-text;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 14px 0 0;
+    font-size: 11px;
+
+    a {
+        color: $color-secondary-text;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: $color-light-teal;
+        }
+    }
+}
+
+.contact-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 7px;
+    background: $color-accent-teal;
+    color: $color-main-background;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 180ms ease, transform 180ms ease;
+
+    &:hover {
+        background: $color-light-teal;
+        transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-light-teal;
+        outline-offset: 3px;
+    }
+}
+
+.contact-socials {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.social-link {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+    background: $color-card-background;
+    color: $color-primary-text;
+    text-decoration: none;
+    transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+
+    svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        border-color: $color-accent-teal;
+        background: $color-hover-surface;
+        color: $color-light-teal;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-light-teal;
+        outline-offset: 3px;
+    }
+}
+
+.footer {
+    background: $color-secondary-background;
+}
+
+.footer-inner {
+    max-width: 1152px;
+    min-height: 86px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer-brand {
+    width: fit-content;
+    color: $color-primary-text;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.footer-copyright {
+    margin: 0;
+    color: $color-muted-text;
+    font-size: 10px;
+    text-align: center;
+}
+
+.footer-nav {
+    display: flex;
+    justify-self: end;
+    gap: 16px;
+
+    a {
+        color: $color-secondary-text;
+        font-size: 10px;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: $color-light-teal;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-light-teal;
+            outline-offset: 3px;
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-section {
+        padding: 64px 20px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .contact-heading {
+        font-size: 26px;
+    }
+
+    .contact-socials {
+        flex-wrap: wrap;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 14px;
+        padding: 24px 20px;
+        text-align: center;
+    }
+
+    .footer-nav {
+        justify-self: center;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-button,
+    .social-link {
+        transition: none;
+    }
+}
